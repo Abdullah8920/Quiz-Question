@@ -64,23 +64,137 @@ const quizQuestions = [
 
 
 
-const currentQuestionIndex = 0;
-const score = 0;
-// const answerDisbaled = false
+let currentQuestionIndex = 0;
+let score = 0;
+let answerDisabled = false
 
 totalQuestionsSpan.textContent = quizQuestions.length
 maxScoreSpan.textContent = quizQuestions.length
 
+startButton.addEventListener("click", startQuiz);
+// console.log("quiz Started")
 
-startButton
+function startQuiz() {
+    currentQuestionIndex = 0;
+    score = 0;
+    scoreSpan.textContent = score;
+
+    startScreen.classList.remove("active");
+    quizScreen.classList.add("active");
+
+    showQuestion();
+}
+
+function showQuestion() {
+    answerDisabled = false;
+
+    const currentquestion = quizQuestions[currentQuestionIndex];
+    currentQuestionSpan.textContent = currentQuestionIndex + 1;
+
+    const progressPercent = (currentQuestionIndex / quizQuestions.length) * 100;
+    progressBar.style.width = progressPercent + "%";
+
+    questionText.textContent = currentquestion.question;
+    answersContainer.innerHTML = "";
+
+    currentquestion.answers.forEach((answer) => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.classList.add("answer-btn");
+
+        button.dataset.correct = answer.correct;
+        button.addEventListener("click", selectAnswer);
+        answersContainer.appendChild(button);
+    });
+};
+
+function selectAnswer(event) {
+
+    if (answerDisabled) return;
+
+    answerDisabled = true;
+
+    const selectedbutton = event.target
+    const isCorrect = selectedbutton.dataset.correct === "true";
 
 
 
+    // yacode galat likh dia islia apni mistake ko sahi karna ka lia commint kardia
+
+    // Array.from(answersContainer.children).forEach((button) => {
+    //     if (button.dataset.correct === "true") {
+    //         button.classList.add("correct");
+    //     } else if (button === selectedButton) {
+    //         button.classList.add("incorrect");
+    //     }
+    // });
+
+
+
+
+    Array.from(answersContainer.children).forEach((button) => {
+        if (button.dataset.correct === "true") {
+            button.classList.add("correct");
+        } else if (button === selectedbutton) {
+            button.classList.add("incorrect")
+        }
+    });
+
+    if (isCorrect) {
+        score++;
+        scoreSpan.textContent = score;
+    }
+
+    setTimeout(() => {
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < quizQuestions.length) {
+            showQuestion()
+        } else {
+            showResult()
+        }
+
+    }, 1000)
+}
+
+function showResult() {
+    quizScreen.classList.remove("active")
+    resultScreen.classList.add("active");
+
+    finalScoreSpan.textContent = score;
+
+    const percentage = (score / quizQuestions.length) * 100;
+
+    if (percentage === 100) {
+        resultMessage.textContent = "Perfect You Are Acha Bacha "
+    } else if (percentage >= 80) {
+        resultMessage.textContent = "Perfect You Are Thora Acha Bacha "
+    } else if (percentage >= 60) {
+        resultMessage.textContent = "Beta Thori si or Mehnat kar leta"
+    } else if (percentage >= 40) {
+        resultMessage.textContent = "Padh la beta Zindagi ma kuch karna ha ka Nhi"
+    } else {
+        resultMessage.textContent = "Chal bhai tu nikal yahan sa"
+
+    }
+};
+
+restartButton.addEventListener("click", restartQuiz)
+function restartQuiz() {
+    resultScreen.classList.remove("active")
+    startQuiz();
+}
+
+
+
+
+
+
+
+
+// startButton
 // let next = startButton;
-
 // next.addEventListener("click", () => {
-
-
 //     startScreen.ClassList.remove("active")
 //     // quizScreen.ClassList.add("active")
 //     // console.log("chal chal cahl>>>>>>>>>>.", agachal)
