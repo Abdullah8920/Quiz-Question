@@ -71,7 +71,7 @@ let answerDisabled = false
 // totalQuestionsSpan.textContent = quizQuestions.length
 // maxScoreSpan.textContent = quizQuestions.length
 
-let API_URL = "https://opentdb.com/api.php?amount=5&category=18&type=multiple"
+let API_URL = "https://opentdb.com/api.php?amount=10&type=multiple"
 
 function decodeHTML(html) {
     const txt = document.createElement('textarea');
@@ -130,7 +130,7 @@ function startQuiz() {
 }
 
 function startGameLogic() {
-    startButton.textContent = "Start Quiz"; 
+    startButton.textContent = "Start Quiz";
     startButton.disabled = false;
 
     currentQuestionIndex = 0;
